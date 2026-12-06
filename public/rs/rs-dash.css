@@ -1,0 +1,164 @@
+/**
+ * Developed by Mohammad Rameez Imdad (Rameez Scripts)
+ * WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+ * YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+ */
+
+/* dashboard: overview · numbers + charts · breakdowns */
+.rs-dash {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 2fr) minmax(270px, 1fr);
+    grid-template-areas: "left mid right";
+    gap: 16px;
+    align-items: start;
+    margin-top: 14px;
+}
+.rs-dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rs-dash-left { grid-area: left; }
+.rs-dash-mid { grid-area: mid; }
+.rs-dash-right { grid-area: right; }
+
+/* widgets: one card look */
+.rs-dash .rounded-lg.border { border-color: var(--border-color); border-radius: 12px; }
+.rs-dash .box-shadow { box-shadow: none; }
+
+/* hero */
+.rs-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 190px;
+    padding: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #061F5D;
+    color: #fff;
+}
+.rs-hero-wait { background: color-mix(in srgb, #061F5D 85%, #fff); }
+.rs-hero-top { display: flex; align-items: center; justify-content: space-between; }
+.rs-hero-top i { color: rgba(255, 255, 255, .7); font-size: 18px; }
+.rs-hero-name { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.rs-hero-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+.rs-hero-foot small { display: block; color: rgba(255, 255, 255, .7); font-size: 12px; }
+.rs-hero-foot b { display: block; margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.1; }
+.rs-hero-skel { display: block; width: 120px; height: 26px; margin-top: 4px; border-radius: 6px; background: rgba(255, 255, 255, .15); }
+.rs-hero-foot dl { display: flex; gap: 14px; margin: 0; text-align: right; }
+.rs-hero-foot dt { color: rgba(255, 255, 255, .6); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; }
+.rs-hero-foot dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+
+/* quick actions */
+.rs-quick {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: color-mix(in srgb, rgb(var(--navy-accent-rgb)) 6%, var(--bg-secondary));
+}
+.rs-quick a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 4px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+.rs-quick i {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    color: rgb(var(--navy-accent-rgb));
+    font-size: 15px;
+}
+html.dark .rs-quick i { color: #5586ef; }
+.rs-quick a:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.rs-quick a:focus-visible { outline: 2px solid rgba(var(--navy-accent-rgb), .55); outline-offset: 2px; }
+
+/* the widgets were made for wider slots — let them fold */
+.rs-dash-mid .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rs-dash-left .px-12, .rs-dash-right .px-8 { padding-left: 8px; padding-right: 8px; }
+
+/* laptops: charts first full width, overview + breakdowns side by side under them */
+@media (max-width: 1279px) {
+    .rs-dash {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas: "mid mid" "left right";
+    }
+}
+
+/* phones: one column */
+@media (max-width: 767px) {
+    .rs-dash { grid-template-columns: minmax(0, 1fr); grid-template-areas: "left" "mid" "right"; }
+    .rs-dash-mid .grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rs-hero-foot b { font-size: 22px; }
+}
+
+/* narrow slots: value + delta wrap instead of clipping */
+.rs-hero-foot { flex-wrap: wrap; }
+.rs-hero-foot dl { text-align: left; }
+.rs-dash .grid-cols-3 .flex.gap-2:not(.flex-col) { flex-wrap: wrap; row-gap: 0; }
+
+/* greeting under the title */
+.rs-dash-hi { margin: 2px 0 0; color: var(--text-muted); font-size: 13.5px; }
+
+/* KPI cards: icon square + delta pill */
+.rs-dash .rs-tone-blue { --tone: #3B82F6; }
+.rs-dash .rs-tone-orange { --tone: #F97316; }
+.rs-dash .rs-tone-cyan { --tone: #06B6D4; }
+.rs-dash .rs-tone-teal { --tone: #14B8A6; }
+.rs-dash .rs-tone-green { --tone: #22C55E; }
+.rs-dash .rs-tone-slate { --tone: #64748B; }
+.rs-kpis > div { position: relative; padding: 16px !important; transition: box-shadow .2s, border-color .2s; }
+.rs-kpis > div:hover { border-color: color-mix(in srgb, var(--text-primary) 18%, var(--border-color)); box-shadow: 0 6px 16px rgba(15, 23, 42, .06); }
+.rs-kpi-ico {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--tone);
+    font-size: 15px;
+}
+.rs-kpis .flex.items-center.gap-0\.5 {
+    padding: 2px 8px 2px 4px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, .12);
+}
+.rs-kpis .flex.items-center.gap-0\.5:has(.text-red-500) { background: rgba(239, 68, 68, .12); }
+.rs-kpis .flex.items-center.gap-0\.5 > span { font-size: 14px; }
+
+/* wide screens: side columns stop growing, the middle takes the room */
+@media (min-width: 1600px) {
+    .rs-dash { grid-template-columns: 340px minmax(0, 1fr) 380px; }
+}
+@media (min-width: 1900px) {
+    .rs-dash { grid-template-columns: 360px minmax(0, 1fr) 400px; }
+    .rs-dash-mid .rs-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rs-dash-mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+    .rs-dash-mid > * { grid-column: 1 / -1; }
+    .rs-dash-mid > :nth-child(2), .rs-dash-mid > :nth-child(3) { grid-column: auto; }   /* revenue + leads chart side by side */
+}

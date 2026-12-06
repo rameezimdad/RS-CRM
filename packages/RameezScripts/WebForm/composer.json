@@ -1,0 +1,19 @@
+{
+    "name": "rameezscripts/laravel-webform",
+    "license": "MIT",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\WebForm\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\WebForm\\Providers\\WebFormServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

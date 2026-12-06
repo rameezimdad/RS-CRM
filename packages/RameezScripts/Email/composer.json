@@ -1,0 +1,22 @@
+{
+    "name": "rameezscripts/laravel-email",
+    "license": "MIT",
+    "require": {
+        "rameezscripts/laravel-contact": "^1.0",
+        "rameezscripts/laravel-core": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Email\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Email\\Providers\\EmailServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

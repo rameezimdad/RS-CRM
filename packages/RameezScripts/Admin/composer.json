@@ -1,0 +1,29 @@
+{
+    "name": "rameezscripts/laravel-admin",
+    "license": "MIT",
+    "require": {
+        "rameezscripts/laravel-attribute": "^1.0",
+        "rameezscripts/laravel-contact": "^1.0",
+        "rameezscripts/laravel-core": "^1.0",
+        "rameezscripts/laravel-email": "^1.0",
+        "rameezscripts/laravel-lead": "^1.0",
+        "rameezscripts/laravel-product": "^1.0",
+        "rameezscripts/laravel-tag": "^1.0",
+        "rameezscripts/laravel-ui": "^1.0",
+        "rameezscripts/laravel-user": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Admin\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Admin\\Providers\\AdminServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

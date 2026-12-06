@@ -1,0 +1,22 @@
+{
+    "name": "rameezscripts/laravel-tag",
+    "license": "MIT",
+    "require": {
+        "rameezscripts/laravel-core": "^1.0",
+        "rameezscripts/laravel-user": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Tag\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Tag\\Providers\\TagServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

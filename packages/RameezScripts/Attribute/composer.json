@@ -1,0 +1,21 @@
+{
+    "name": "rameezscripts/laravel-attribute",
+    "license": "MIT",
+    "require": {
+        "rameezscripts/laravel-core": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Attribute\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Attribute\\Providers\\AttributeServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

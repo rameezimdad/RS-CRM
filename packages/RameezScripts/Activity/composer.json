@@ -1,0 +1,22 @@
+{
+    "name": "rameezscripts/laravel-activity",
+    "license": "MIT",
+    "require": {
+        "rameezscripts/laravel-core": "^1.0",
+        "rameezscripts/laravel-user": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Activity\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Activity\\Providers\\ActivityServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

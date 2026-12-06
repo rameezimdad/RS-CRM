@@ -1,0 +1,22 @@
+{
+    "name": "rameezscripts/laravel-contact",
+    "license": "MIT",
+    "require": {
+        "rameezscripts/laravel-attribute": "^1.0",
+        "rameezscripts/laravel-core": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Contact\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Contact\\Providers\\ContactServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

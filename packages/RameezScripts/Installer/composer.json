@@ -1,0 +1,20 @@
+{
+    "name": "rameezscripts/laravel-installer",
+    "license": "MIT",
+    "description": "Installer package",
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "RameezScripts\\Installer\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RameezScripts\\Installer\\Providers\\InstallerServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "minimum-stability": "dev"
+}

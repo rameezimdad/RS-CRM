@@ -1,0 +1,270 @@
+/**
+ * Developed by Mohammad Rameez Imdad (Rameez Scripts)
+ * WhatsApp: https://wa.me/923435347417 (For Custom Projects)
+ * YouTube: https://www.youtube.com/@rameezimdad (Subscribe for more!)
+ */
+
+/* leads board — base tokens from rs-sidebar.css, --stage set per column */
+.rs-kb-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.rs-kb-stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+.rs-kb-stats b { color: var(--text-primary); font-weight: 600; }
+.rs-kb-stats i { color: var(--text-muted); }
+.rs-kb-stats .rs-kb-stat-won i { color: #22C55E; }
+.rs-kb-stats .rs-kb-stat-lost i { color: #EF4444; }
+
+/* board: columns share the width, scroll sideways only when they can't fit */
+.rs-kb-board {
+    display: flex;
+    gap: 12px;
+    height: calc(100vh - 330px);
+    min-height: 440px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+.rs-kb-col {
+    flex: 1 0 250px;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--text-primary) 3%, var(--bg-secondary));
+}
+
+/* column header: tinted with the stage colour */
+.rs-kb-head {
+    flex-shrink: 0;
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--border-color);
+    background: color-mix(in srgb, var(--stage) 9%, var(--bg-secondary));
+}
+.rs-kb-head-top { display: flex; align-items: center; gap: 8px; }
+.rs-kb-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--stage);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--stage) 22%, transparent);
+}
+.rs-kb-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+.rs-kb-count {
+    min-width: 24px;
+    height: 22px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--stage) 16%, transparent);
+    color: color-mix(in srgb, var(--stage) 70%, #000);
+    font-size: 12px;
+    font-weight: 700;
+}
+html.dark .rs-kb-count { color: color-mix(in srgb, var(--stage) 70%, #fff); }
+.rs-kb-add {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    transition: background-color .2s, color .2s;
+}
+.rs-kb-add:hover {
+    background: color-mix(in srgb, var(--stage) 18%, transparent);
+    color: var(--text-primary);
+}
+.rs-kb-head-sum {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+}
+.rs-kb-head-sum b { color: var(--text-primary); font-size: 15px; font-weight: 700; }
+.rs-kb-head-sum small { color: var(--text-muted); font-size: 12px; }
+.rs-kb-bar {
+    height: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+.rs-kb-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--stage);
+    transition: width .4s ease;
+}
+
+/* card list */
+.rs-kb-list {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+/* empty column: one small dashed drop zone */
+.rs-kb-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 22px 12px;
+    border: 1.5px dashed color-mix(in srgb, var(--text-primary) 14%, transparent);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--text-muted);
+}
+.rs-kb-empty > i { margin-bottom: 4px; color: var(--stage); font-size: 22px; }
+.rs-kb-empty p { margin: 0; color: var(--text-primary); font-size: 13.5px; font-weight: 600; }
+.rs-kb-empty small { font-size: 12px; }
+.rs-kb-empty a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    margin-top: 10px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--stage) 12%, transparent);
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s;
+}
+.rs-kb-empty a:hover { background: color-mix(in srgb, var(--stage) 22%, transparent); }
+
+/* lead card */
+.rs-kb-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    color: var(--text-secondary);
+    text-decoration: none;
+    cursor: grab;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.rs-kb-card:hover {
+    border-color: color-mix(in srgb, var(--stage) 45%, var(--border-color));
+    box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+    transform: translateY(-1px);
+}
+.rs-kb-card:active { cursor: grabbing; }
+.rs-kb-card-top { display: flex; align-items: flex-start; gap: 8px; }
+.rs-kb-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.rs-kb-rot {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #FDECEA;
+    color: #C5221F;
+    font-size: 11px;
+    font-weight: 600;
+}
+html.dark .rs-kb-rot { background: rgba(239, 68, 68, .16); color: #ff7b6e; }
+.rs-kb-value { margin: 0; color: var(--text-primary); font-size: 15px; font-weight: 700; }
+
+.rs-kb-person { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rs-kb-person > div:first-child { width: 30px; min-width: 30px; height: 30px; font-size: 11px; }
+.rs-kb-person > div:last-child { display: flex; flex-direction: column; min-width: 0; }
+.rs-kb-person span,
+.rs-kb-person small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rs-kb-person span { color: var(--text-primary); font-size: 13px; font-weight: 500; }
+.rs-kb-person small { color: var(--text-muted); font-size: 11.5px; }
+
+.rs-kb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rs-kb-chips:empty { display: none; }
+.rs-kb-chip {
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.rs-kb-chip i { color: var(--text-muted); font-size: 10.5px; }
+.rs-kb-chip.rs-kb-late, .rs-kb-chip.rs-kb-late i { background: #FDECEA; color: #C5221F; }
+html.dark .rs-kb-chip.rs-kb-late, html.dark .rs-kb-chip.rs-kb-late i { background: rgba(239, 68, 68, .16); color: #ff7b6e; }
+
+/* while dragging */
+.rs-kb-list .draggable-ghost {
+    opacity: .55;
+    border: 1.5px dashed var(--stage);
+    background: color-mix(in srgb, var(--stage) 8%, var(--bg-secondary));
+    box-shadow: none;
+}
+
+.rs-kb-card:focus-visible,
+.rs-kb-add:focus-visible,
+.rs-kb-empty a:focus-visible { outline: 2px solid rgba(var(--navy-accent-rgb), .55); outline-offset: 2px; }
+
+/* phones: one column per swipe */
+@media (max-width: 768px) {
+    .rs-kb-stats span { height: 30px; font-size: 12px; }
+    .rs-kb-board { height: calc(100dvh - 300px); scroll-snap-type: x mandatory; }
+    .rs-kb-col { flex: 0 0 85%; min-width: 0; scroll-snap-align: start; }
+}
